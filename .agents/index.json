@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-01T04:49:46+0000",
+  "tool": "init-architect",
+  "repo": {
+    "name": "qbitmcp-nodejs",
+    "root": ".",
+    "package": "package.json",
+    "languagePrimary": "JavaScript (ESM, Node.js >= 18)"
+  },
+  "ignore": {
+    "sources": [
+      ".gitignore",
+      "init-architect-defaults"
+    ],
+    "patterns": [
+      "node_modules/**",
+      ".git/**",
+      ".github/**",
+      "dist/**",
+      "build/**",
+      ".next/**",
+      "__pycache__/**",
+      "*.lock",
+      "*.log",
+      "*.bin",
+      "*.pdf",
+      "*.png",
+      "*.jpg",
+      "*.jpeg",
+      "*.gif",
+      "*.mp4",
+      "*.zip",
+      "*.tar",
+      "*.gz",
+      ".env"
+    ]
+  },
+  "coverage": {
+    "estimatedTotalFiles": 25,
+    "scannedFiles": 24,
+    "coveragePercent": 96.0,
+    "truncated": false,
+    "notes": "Excluded node_modules/ and .git/. Scanned all source/docs/tests/config files; package-lock.json counted as scanned-lightly (large generated lockfile, not line-read). .env exists but is gitignored/sensitive and was not documented."
+  },
+  "modules": [
+    {
+      "path": "src",
+      "agentsDoc": "src/AGENTS.md",
+      "responsibility": "CLI/MCP 入口、服务器装配、配置加载",
+      "language": "JavaScript",
+      "entryPoints": [
+        "src/index.js",
+        "src/cli.js",
+        "src/server.js",
+        "src/config.js"
+      ],
+      "interfaces": [
+        "MCP stdio tools",
+        "CLI qbitmcp subcommands/--json/stdin"
+      ],
+      "tests": [
+        "test/write-and-cli.test.js",
+        "test/stdio-e2e.test.js"
+      ],
+      "importantPaths": [
+        "src/cli.js",
+        "src/server.js",
+        "src/config.js"
+      ],
+      "gaps": []
+    },
+    {
+      "path": "src/qbit",
+      "agentsDoc": "src/qbit/AGENTS.md",
+      "responsibility": "qBittorrent Web API v2 客户端、服务层、字段映射与格式化",
+      "language": "JavaScript",
+      "entryPoints": [
+        "src/qbit/service.js",
+        "src/qbit/client.js"
+      ],
+      "interfaces": [
+        "QbitService.connect/info/close",
+        "QbitClient.getJSON/getText/postForm/postMultipart"
+      ],
+      "tests": [
+        "test/tools.test.js (indirect)",
+        "test/write-and-cli.test.js (indirect)"
+      ],
+      "importantPaths": [
+        "src/qbit/client.js",
+        "src/qbit/service.js",
+        "src/qbit/torrent.js",
+        "src/qbit/format.js",
+        "src/qbit/enums.js"
+      ],
+      "gaps": [
+        "No dedicated unit tests for format/torrent mapping; covered indirectly by tool tests"
+      ]
+    },
+    {
+      "path": "src/tools",
+      "agentsDoc": "src/tools/AGENTS.md",
+      "responsibility": "27 个 MCP/CLI 工具定义、注册表与公共辅助",
+      "language": "JavaScript",
+      "entryPoints": [
+        "src/tools/index.js"
+      ],
+      "interfaces": [
+        "27 tool defs+handlers exported via registry"
+      ],
+      "tests": [
+        "test/tools.test.js",
+        "test/write-and-cli.test.js",
+        "test/stdio-e2e.test.js"
+      ],
+      "importantPaths": [
+        "src/tools/index.js",
+        "src/tools/helpers.js",
+        "src/tools/list_torrents.js",
+        "src/tools/write-actions.js",
+        "src/tools/write-transfer.js",
+        "src/tools/write-torrent.js",
+        "src/tools/add-torrent.js"
+      ],
+      "gaps": []
+    },
+    {
+      "path": "docs",
+      "agentsDoc": "docs/AGENTS.md",
+      "responsibility": "架构、工具参考、API 实测坑位与 CLI 使用文档",
+      "language": "Markdown",
+      "entryPoints": [
+        "docs/AGENTS.md"
+      ],
+      "interfaces": [],
+      "tests": [],
+      "importantPaths": [
+        "docs/architecture.md",
+        "docs/tools-reference.md",
+        "docs/api-notes.md",
+        "docs/cli-usage.md"
+      ],
+      "gaps": []
+    },
+    {
+      "path": "test",
+      "agentsDoc": "test/AGENTS.md",
+      "responsibility": "mock qBittorrent + 工具/CLI/stdio 集成测试",
+      "language": "JavaScript",
+      "entryPoints": [
+        "test/mock-qbit-server.js"
+      ],
+      "interfaces": [
+        "npm test"
+      ],
+      "tests": [
+        "test/tools.test.js",
+        "test/write-and-cli.test.js",
+        "test/stdio-e2e.test.js"
+      ],
+      "importantPaths": [
+        "test/mock-qbit-server.js",
+        "test/tools.test.js",
+        "test/write-and-cli.test.js",
+        "test/stdio-e2e.test.js"
+      ],
+      "gaps": []
+    }
+  ],
+  "rootAgentsDoc": "AGENTS.md",
+  "gaps": [
+    {
+      "module": "src/qbit",
+      "type": "tests",
+      "detail": "format.js/torrent.js 无独立单元测试，当前由工具集成测试间接覆盖。"
+    },
+    {
+      "module": "repo",
+      "type": "ci",
+      "detail": "未发现 .github/workflows 或其他 CI 配置；测试依赖本地 npm test。"
+    },
+    {
+      "module": "repo",
+      "type": "lint",
+      "detail": "未发现 eslint/prettier/ruff 等质量工具配置。"
+    }
+  ],
+  "ignoredTop": [
+    {
+      "path": "node_modules/",
+      "reason": "dependency directory (.gitignore + default ignore)"
+    },
+    {
+      "path": ".env",
+      "reason": "sensitive local config (.gitignore)"
+    },
+    {
+      "path": "package-lock.json",
+      "reason": "large generated lockfile; scanned-lightly only"
+    }
+  ],
+  "nextScanSuggestions": [
+    "若新增工具或修改 Web API 行为，同步更新 docs/tools-reference.md、docs/api-notes.md 与对应模块 AGENTS.md。",
+    "可为 src/qbit/format.js 与 torrent.js 补充纯函数单元测试，减少对 mock 集成测试的依赖。",
+    "若要发版，确认 package.json version、git tag、README 发布说明三处一致。"
+  ]
+}

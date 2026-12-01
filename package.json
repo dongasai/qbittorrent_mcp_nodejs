@@ -1,0 +1,38 @@
+{
+  "name": "qbitmcp-nodejs",
+  "version": "0.2.0",
+  "description": "qBittorrent CLI + MCP server (Node.js, JSON in/out, 27 tools)",
+  "type": "module",
+  "bin": {
+    "qbitmcp": "src/cli.js",
+    "qbitmcp-mcp": "src/index.js"
+  },
+  "main": "src/cli.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "cli": "node src/cli.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "inspect": "npx @modelcontextprotocol/inspector node src/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76",
+    "zod-to-json-schema": "^3.25.2"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "docs",
+    ".env.example"
+  ],
+  "keywords": [
+    "mcp",
+    "cli",
+    "qBittorrent",
+    "model-context-protocol"
+  ]
+}
