@@ -82,4 +82,5 @@ npm run inspect              # MCP Inspector 调试
 
 ## 变更记录 (Changelog)
 
+- **2026-12-02T01:36:09+0800** — 发布 0.2.1：`list_torrents` 默认 `limit=100`；CLI 子命令 `--help` 输出参数 schema/入参示例。
 - **2026-12-01T04:49:46+0000** — init-architect 初始化：生成根 AGENTS.md、`src/`/`src/qbit/`/`src/tools/`/`test/` 模块 AGENTS.md、`.agents/index.json`；更新 `docs/AGENTS.md` 变更记录；全仓扫描覆盖率见 `.agents/index.json`。

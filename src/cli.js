@@ -207,7 +207,35 @@ async function main() {
     await runStdio();
     return;
   }
-  if (rest.includes('--help') || rest.includes('-h')) {
+  const helpWanted = rest.includes('--help') || rest.includes('-h');
+  if (helpWanted) {
+    const restNoHelp = rest.filter((a) => a !== '--help' && a !== '-h');
+    let targetName;
+    if (restNoHelp[0] === 'call') targetName = restNoHelp[1];
+    else if (restNoHelp[0] && !restNoHelp[0].startsWith('--')) targetName = restNoHelp[0];
+    const targetTool = targetName ? findTool(targetName) : null;
+    if (targetTool) {
+      const schema = targetTool.def.inputSchema && Object.keys(targetTool.def.inputSchema).length
+        ? zodToJsonSchema(z.object(targetTool.def.inputSchema))
+        : { type: 'object', properties: {}, additionalProperties: false };
+      output({
+        name: targetTool.def.name,
+        title: targetTool.def.title,
+        description: targetTool.def.description,
+        annotations: targetTool.def.annotations,
+        usage: [
+          `qbitmcp ${targetTool.def.name} [--key value ...]`,
+          `qbitmcp call ${targetTool.def.name} --json '<json object>'`,
+          `echo '{"tool":"${targetTool.def.name}","arguments":{...}}' | qbitmcp`,
+        ],
+        inputSchema: schema,
+        inputExample: {
+          tool: targetTool.def.name,
+          arguments: {},
+        },
+      });
+      return;
+    }
     output(USAGE);
     return;
   }

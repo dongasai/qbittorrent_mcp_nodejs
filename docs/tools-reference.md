@@ -77,7 +77,7 @@
 
 参数：`filter`（12 个枚举：`all`, `downloading`, `seeding`, `completed`, `stopped`,
 `active`, `inactive`, `running`, `stalled`, `stalled_uploading`, `stalled_downloading`,
-`errored`）、`category`、`tag`、`sort`、`reverse`(bool)、`limit`(1-1000)、
+`errored`）、`category`、`tag`、`sort`、`reverse`(bool)、`limit`(1-1000，默认 100)、
 `offset`(≥0)、`hashes`。`filter=all` 不会下发给服务端。
 
 输出 `torrents`、`total_count`、`filters_applied`（`filter`/`category`/`tag`/`sort`/

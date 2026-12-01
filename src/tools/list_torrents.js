@@ -38,7 +38,7 @@ export const def = {
       .optional()
       .describe('排序字段，可用响应中的任意字段名，如 name, size, progress, dlspeed, added_on, ratio'),
     reverse: z.boolean().optional().describe('是否反向排序，默认 false'),
-    limit: z.number().int().min(1).max(1000).optional().describe('返回数量上限（1-1000）'),
+    limit: z.number().int().min(1).max(1000).optional().describe('返回数量上限（1-1000），默认 100'),
     offset: z.number().int().min(0).optional().describe('分页偏移量，负数表示从末尾偏移'),
     hashes: z.string().optional().describe('按哈希过滤，多个用 | 分隔'),
   },
@@ -47,7 +47,8 @@ export const def = {
 export async function handler(args, ctx) {
   try {
     const client = await ctx.service.connect();
-    const query = buildListQuery(args ?? {});
+    const limit = (Number.isInteger(args?.limit) && args.limit >= 1 && args.limit <= 1000) ? args.limit : 100;
+    const query = buildListQuery({ ...(args ?? {}), limit });
     const raw = (await client.getJSON('/torrents/info', query)) ?? [];
     const torrents = raw.map(mapTorrent);
 
@@ -60,7 +61,7 @@ export async function handler(args, ctx) {
         tag: args?.tag ?? null,
         sort: args?.sort ?? null,
         reverse: args?.reverse ?? false,
-        limit: args?.limit ?? null,
+        limit,
         offset: args?.offset ?? null,
       },
       connection_info: ctx.service.info(),

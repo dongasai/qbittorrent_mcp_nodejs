@@ -1,6 +1,6 @@
 {
   "name": "qbitmcp-nodejs",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "qBittorrent CLI + MCP server (Node.js, JSON in/out, 27 tools)",
   "type": "module",
   "bin": {

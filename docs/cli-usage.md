@@ -95,6 +95,7 @@ echo '{"name":"get_global_limits","arguments":{}}' | qbitmcp --json -
 - 数字、布尔按工具 schema 自动转型。
 - 数组/对象可传 JSON 字面量，如 `--urls '["http://t1","http://t2"]'`。
 - `hashes` 支持 `|` 分隔、逗号分隔或数组；部分工具支持 `all`。
+- `list_torrents` 的 `limit` 默认 100（范围 1-1000）。
 - `add_torrent` 可用 `--file <本地.torrent>` 代替 `--torrent_base64`。
 
 ## 输出约定
