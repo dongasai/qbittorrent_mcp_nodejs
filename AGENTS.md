@@ -79,9 +79,13 @@ npm run inspect              # MCP Inspector 调试
 - **不要**在文档/日志里写入真实密码、宿主 IP 等敏感信息；示例用 `<host>:<port>` 占位。
 - **危险操作**：`delete_torrents` 不可逆，测试/调试时避免对真实种子执行；`set_global_limits`/`set_torrent_location` 等写操作会影响真实 qBittorrent。
 - **发版**：version/tag/README 版本信息三处同步（如适用），git 侧可自行提交、打 tag、push。
-- **你没有 npm 发布能力**：不要尝试 `npm publish`（本机 `~/.npmrc` 的 token 对 publish 无效，PUT 恒为 404
-  `E404 ... do not have permission to access it`），也不要反复重试或用别的 registry 绕过。
-  npm 发布只能由**人工**在完成 2FA/OTP 后执行：`npm publish --registry https://registry.npmjs.org/ --access public --otp=<6位验证码>`。
+- **你没有 npm 发布能力**：不要尝试 `npm publish`，也不要靠重试/换 registry 绕过。原因不是 token 权限，
+  而是本账号开启了 **auth-and-writes 2FA**：publish 的 PUT 会先返回 401，npm 转而要求浏览器交互式
+  web 认证（日志里表现为 `web auth opening url pair` + `GET /-/v1/done?authId=...` 轮询），
+  这一步只能由人在浏览器里点，agent 无法完成，所以命令行侧最终落成 404 `E404`。
+  可用 `curl -H "Authorization: Bearer <token>" https://registry.npmjs.org/-/whoami` 快速判断 token 是否有效；
+  有效说明卡在 2FA，不是 token 坏了。
+  npm 发布只能由**人工**执行：`npm publish --registry https://registry.npmjs.org/ --access public`，按提示完成浏览器认证。
   你的职责止于：版本号/tag/push 齐备，并明确告诉用户「npm 侧未发布、需要你人工发」。
 
 ## 变更记录 (Changelog)

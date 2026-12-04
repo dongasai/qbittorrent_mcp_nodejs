@@ -13,6 +13,7 @@ qBittorrent Web API v2 的 **CLI + MCP 服务器**（Node.js 实现）。同一�
 
 ## npm发布
 ```
+npm whoami
 npm publish --registry https://registry.npmjs.org/ --access public
 ```
 
