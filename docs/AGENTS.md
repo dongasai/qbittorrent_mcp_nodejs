@@ -50,6 +50,7 @@
 
 ## 变更记录 (Changelog)
 
+- **2026-12-04T09:05:00+0800** — 版本升至 0.2.2（新增 `set_file_priority`）；工具总数 28（12 只读 + 16 写）。
 - **2026-12-04T08:58:00+0800** — [tools-reference.md](tools-reference.md) 新增 `set_file_priority` 参数/字段说明；工具总数改为 28（12 只读 + 16 写）。
 - **2026-12-02T01:36:09+0800** — `list_torrents` 默认 `limit=100`；CLI 子命令 `--help` 输出参数 schema/入参示例；版本升至 0.2.1。
 - **2026-12-01T12:57:09+0800** — 新增 [cli-usage.md](cli-usage.md) CLI 使用文档；更新文档清单与相关文件表。
