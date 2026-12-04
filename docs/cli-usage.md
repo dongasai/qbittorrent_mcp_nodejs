@@ -115,8 +115,9 @@ qbitmcp get_server_info
 # 全局传输统计
 qbitmcp get_main_data
 
-# 全局限速
+# 全局限速与 WebUI 偏好
 qbitmcp get_global_limits
+qbitmcp get_app_preferences
 
 # 种子列表
 qbitmcp list_torrents --limit 10
@@ -126,8 +127,11 @@ qbitmcp list_torrents --category movies --tag 4k
 # 单个种子详情
 qbitmcp get_torrent_properties --hash <hash>
 qbitmcp get_torrent_trackers --hash <hash>
+qbitmcp get_torrent_web_seeds --hash <hash>
 qbitmcp get_torrent_contents --hash <hash> --limit 100 --offset 0
 qbitmcp get_torrent_peers_data --hash <hash>
+qbitmcp get_torrent_piece_states --hash <hash>
+qbitmcp get_torrent_piece_hashes --hash <hash>
 ```
 
 ### 操作
@@ -156,8 +160,22 @@ qbitmcp set_torrent_limits --hashes "<hash>" --download_limit_bytes 1024
 qbitmcp set_torrent_category --hashes "<hash>" --category linux
 qbitmcp manage_tags --hashes "<hash>" --add_tags "a,b" --remove_tags "old"
 qbitmcp set_torrent_location --hashes "<hash>" --location "/downloads/new" --move
+qbitmcp set_torrent_flags --hashes "<hash>" --auto_management true --super_seeding true
+qbitmcp set_torrent_flags --hashes "<hash>" --force_start true
+qbitmcp set_torrent_flags --hashes "<hash>" --toggle_sequential_download
+qbitmcp set_torrent_flags --hashes "<hash>" --toggle_first_last_piece_prio
 qbitmcp rename_torrent --hash "<hash>" --name "new-name"
 qbitmcp add_trackers --hash "<hash>" --urls "http://t1/announce\nhttp://t2/announce"
+
+# 文件优先级（0=不下载, 1=正常, 6=高, 7=最高）
+qbitmcp set_file_priority --hash "<hash>" --id 0,2 --priority 7
+qbitmcp set_file_priority --hash "<hash>" --id '[0,1,2]' --priority 0
+```
+
+### 子命令帮助
+
+```bash
+qbitmcp set_file_priority --help    # 输出该工具的参数 JSON Schema 与入参示例
 ```
 
 ### 脚本集成

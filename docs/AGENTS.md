@@ -50,6 +50,7 @@
 
 ## 变更记录 (Changelog)
 
+- **2026-12-04T09:15:00+0800** — [cli-usage.md](cli-usage.md) 补 `set_file_priority` 示例与子命令帮助小节；查询/操作示例补齐 `get_app_preferences`、`get_torrent_web_seeds`、`get_torrent_piece_states`、`get_torrent_piece_hashes`、`set_torrent_flags`，覆盖全部 28 个工具。
 - **2026-12-04T09:05:00+0800** — 版本升至 0.2.2（新增 `set_file_priority`）；工具总数 28（12 只读 + 16 写）。
 - **2026-12-04T08:58:00+0800** — [tools-reference.md](tools-reference.md) 新增 `set_file_priority` 参数/字段说明；工具总数改为 28（12 只读 + 16 写）。
 - **2026-12-02T01:36:09+0800** — `list_torrents` 默认 `limit=100`；CLI 子命令 `--help` 输出参数 schema/入参示例；版本升至 0.2.1。
