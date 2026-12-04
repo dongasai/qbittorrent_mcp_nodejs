@@ -7,7 +7,7 @@
 
 ```
 CLI  qbitmcp ──┐
-               ├── tools/index.js（27 个 def + handler）
+               ├── tools/index.js（28 个 def + handler）
 MCP  qbitmcp-mcp ┘        │
                           └── QbitService → QbitClient → qBittorrent Web API v2
 ```
@@ -62,7 +62,7 @@ MCP  qbitmcp-mcp ┘        │
 `--insecure` / `--compact` / `--json` / `--stdin`），剩余参数按以下规则解析：
 
 1. `--stdio` 或 `mcp` → 转 MCP stdio 模式。
-2. `tools` / `--tools` / `--list` → 输出 27 个工具的 JSON Schema（用 `zodToJsonSchema(z.object(shape))`）。
+2. `tools` / `--tools` / `--list` → 输出 28 个工具的 JSON Schema（用 `zodToJsonSchema(z.object(shape))`）。
 3. `call <name>` 或 `<name>` → 确定工具。
 4. JSON 来源优先级：`--json '<对象>'` > `--json -` / `--stdin`（读 stdin） >
    无位置参数且 stdin 非 TTY 时自动读管道。
@@ -91,4 +91,4 @@ MCP  qbitmcp-mcp ┘        │
 | `test/write-and-cli.test.js` | 15 个写工具的下发参数 + CLI 子进程端到端 |
 | `test/stdio-e2e.test.js` | MCP stdio 握手、`tools/list`、`tools/call`、instructions |
 
-`npm test` 共 43 项。Node 18+；npm 默认 cache 若只读，需设 `npm_config_cache` 到可写目录。
+`npm test` 共 44 项。Node 18+；npm 默认 cache 若只读，需设 `npm_config_cache` 到可写目录。

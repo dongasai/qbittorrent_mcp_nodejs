@@ -12,7 +12,7 @@ const INSTRUCTIONS = `# qBittorrent MCP 服务器（Node.js）
 
 用于查询和管理 qBittorrent 下载任务的 MCP 服务器，通过 Web API v2 与 qBittorrent 通信。
 
-## 可用工具（27 个，全部输出 JSON）
+## 可用工具（28 个，全部输出 JSON）
 
 ### 只读
 - get_server_info：应用版本 / API 版本 / 构建信息 / 默认保存路径

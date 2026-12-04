@@ -1,5 +1,5 @@
 /**
- * 单种子写工具：限速/分享限额、分类、标签、标志位、保存位置、重命名、添加 tracker。
+ * 单种子写工具：限速/分享限额、分类、标签、标志位、保存位置、重命名、添加 tracker、文件优先级。
  * 所有端点均来自 qBittorrent Web API v2（5.0 wiki 已逐项核对）。
  */
 
@@ -250,6 +250,56 @@ export const addTrackers = {
       });
     } catch (err) {
       return toError('添加 tracker 失败', err);
+    }
+  },
+};
+
+const FILE_PRIORITIES = new Set([0, 1, 6, 7]);
+
+function normalizeFileIds(ids) {
+  const list = Array.isArray(ids) ? ids : String(ids ?? '').split(/[|,]/);
+  const clean = list
+    .map((id) => String(id).trim())
+    .filter(Boolean)
+    .map((id) => {
+      if (!/^\d+$/.test(id)) throw new Error(`无效的文件 id: ${id}`);
+      return id;
+    });
+  if (!clean.length) throw new Error('缺少 id 参数（文件索引，多个用 | 分隔或传数组）');
+  return clean.join('|');
+}
+
+export const setFilePriority = {
+  def: {
+    name: 'set_file_priority',
+    title: 'Set File Priority',
+    description: '设置种子内文件的下载优先级。priority: 0=不下载, 1=正常, 6=高, 7=最高',
+    annotations: WRITE,
+    inputSchema: {
+      hash: z.string().min(1).describe('种子哈希'),
+      id: z.union([z.number().int().min(0), z.string().min(1), z.array(z.union([z.number().int().min(0), z.string().min(1)]))]).describe('文件索引，单个数字、|/逗号分隔字符串，或数组'),
+      priority: z.number().int().describe('优先级：0=不下载, 1=正常, 6=高, 7=最高'),
+    },
+  },
+  async handler(args, ctx) {
+    try {
+      const client = await ctx.service.connect();
+      const hash = String(args.hash ?? '').trim();
+      if (!hash) throw new Error('hash 不能为空');
+      const id = normalizeFileIds(args.id);
+      const priority = Number(args.priority);
+      if (!FILE_PRIORITIES.has(priority)) {
+        throw new Error('priority 必须是 0、1、6、7 之一（0=不下载,1=正常,6=高,7=最高）');
+      }
+      await client.postForm('/torrents/filePrio', { hash, id, priority });
+      return writeResult('set_file_priority', {
+        hash,
+        id,
+        priority,
+        connection_info: ctx.service.info(),
+      });
+    } catch (err) {
+      return toError('设置文件优先级失败', err);
     }
   },
 };

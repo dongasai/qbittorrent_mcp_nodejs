@@ -12,7 +12,7 @@
 | 文件 | 内容 | 什么时候看 |
 | --- | --- | --- |
 | [architecture.md](architecture.md) | 分层结构、会话登录与重登、错误边界、工具注册方式 | 要改代码、加工具、换传输方式时 |
-| [tools-reference.md](tools-reference.md) | 27 个工具的完整参数与输出字段表（含取值口径） | 要写客户端调用、对字段含义有疑问时 |
+| [tools-reference.md](tools-reference.md) | 28 个工具的完整参数与输出字段表（含取值口径） | 要写客户端调用、对字段含义有疑问时 |
 | [api-notes.md](api-notes.md) | qBittorrent Web API v2 的实测坑位与两套限速口径 | 输出数值看着不对、接新版本 qB 时 |
 | [cli-usage.md](cli-usage.md) | CLI 安装、配置、命令形式、参数转型、输出约定与常用示例 | 要从命令行/脚本调用 qbitmcp 时 |
 
@@ -44,15 +44,16 @@
 | 文件 | 说明 |
 | --- | --- |
 | [architecture.md](architecture.md) | 分层与运行时行为 |
-| [tools-reference.md](tools-reference.md) | 27 个工具参数/字段参考 |
+| [tools-reference.md](tools-reference.md) | 28 个工具参数/字段参考 |
 | [api-notes.md](api-notes.md) | Web API 实测坑位 |
 | [cli-usage.md](cli-usage.md) | CLI 使用说明与脚本集成示例 |
 
 ## 变更记录 (Changelog)
 
+- **2026-12-04T08:58:00+0800** — [tools-reference.md](tools-reference.md) 新增 `set_file_priority` 参数/字段说明；工具总数改为 28（12 只读 + 16 写）。
 - **2026-12-02T01:36:09+0800** — `list_torrents` 默认 `limit=100`；CLI 子命令 `--help` 输出参数 schema/入参示例；版本升至 0.2.1。
 - **2026-12-01T12:57:09+0800** — 新增 [cli-usage.md](cli-usage.md) CLI 使用文档；更新文档清单与相关文件表。
 - **2026-12-01T04:49:46+0000** — init-architect 续扫：修正面包屑指向根 `AGENTS.md`，纳入全仓架构文档体系与 `.agents/index.json`。
 - **2026-11-11T16:30+0800** — 首次创建 docs 目录；当时代码为 12 个只读工具。
-- **2026-11-27T13:10+0800** — 补齐三份文档并改写为 CLI + MCP 双入口、27 个工具
-  （12 只读 + 15 写操作）；对应 `npm test` 43 项全过。
+- **2026-11-27T13:10+0800** — 补齐三份文档并改写为 CLI + MCP 双入口、28 个工具
+  （12 只读 + 16 写操作）；对应 `npm test` 43 项全过。

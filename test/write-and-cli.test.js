@@ -131,6 +131,24 @@ describe('写操作工具（MCP 通道）', () => {
     assert.equal(lastWrite('/torrents/addTrackers').params.urls, 'http://t1\nhttp://t2');
   });
 
+  test('set_file_priority 设置文件优先级', async () => {
+    const r = await call('set_file_priority', { hash: HASH, id: [0, 2], priority: 7 });
+    assert.equal(r.isError, false);
+    assert.equal(r.value.success, true);
+    assert.equal(lastWrite('/torrents/filePrio').params.hash, HASH);
+    assert.equal(lastWrite('/torrents/filePrio').params.id, '0|2');
+    assert.equal(lastWrite('/torrents/filePrio').params.priority, '7');
+
+    const single = await call('set_file_priority', { hash: HASH, id: '3', priority: 0 });
+    assert.equal(single.isError, false);
+    assert.equal(lastWrite('/torrents/filePrio').params.id, '3');
+    assert.equal(lastWrite('/torrents/filePrio').params.priority, '0');
+
+    const bad = await call('set_file_priority', { hash: HASH, id: 0, priority: 5 });
+    assert.equal(bad.isError, true);
+    assert.match(bad.value, /priority/);
+  });
+
   test('add_torrent 用 base64 走 multipart，urls 走表单', async () => {
     const b64 = Buffer.from('fake torrent bytes').toString('base64');
     const r = await call('add_torrent', { torrent_base64: b64, paused: true });
@@ -164,11 +182,11 @@ function parseOut(r) {
 }
 
 describe('CLI 入口', () => {
-  test('tools 输出 27 个工具的 JSON Schema 列表', async () => {
+  test('tools 输出 28 个工具的 JSON Schema 列表', async () => {
     const r = await runCli(['tools']);
     assert.equal(r.code, 0);
     const list = parseOut(r);
-    assert.equal(list.length, 27);
+    assert.equal(list.length, 28);
     assert.ok(list.find((t) => t.name === 'delete_torrents').inputSchema.properties.confirm);
     assert.ok(list.find((t) => t.name === 'list_torrents').inputSchema.properties.filter.enum.length > 0);
   });

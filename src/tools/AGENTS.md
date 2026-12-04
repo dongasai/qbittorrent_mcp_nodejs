@@ -4,7 +4,7 @@
 
 ## 模块职责
 
-定义 27 个 qBittorrent MCP/CLI 工具（12 只读 + 15 写操作），统一输出格式与错误包装，并通过单一注册表供 MCP server 和 CLI 共用。
+定义 28 个 qBittorrent MCP/CLI 工具（12 只读 + 16 写操作），统一输出格式与错误包装，并通过单一注册表供 MCP server 和 CLI 共用。
 
 ## 入口与启动
 
@@ -18,7 +18,7 @@
 | 只读 | `get_server_info`, `get_app_preferences`, `get_global_limits`, `get_main_data`, `list_torrents`, `get_torrent_peers_data`, `get_torrent_properties`, `get_torrent_trackers`, `get_torrent_web_seeds`, `get_torrent_contents`, `get_torrent_piece_states`, `get_torrent_piece_hashes` | 对应 `get_*.js` / `list_torrents.js` |
 | 写-批量动作 | `pause_torrents`, `resume_torrents`, `recheck_torrents`, `reannounce_torrents`, `delete_torrents` | `write-actions.js` |
 | 写-传输 | `set_global_limits`, `toggle_speed_limits` | `write-transfer.js` |
-| 写-种子属性 | `set_torrent_limits`, `set_torrent_category`, `manage_tags`, `set_torrent_flags`, `set_torrent_location`, `rename_torrent`, `add_trackers` | `write-torrent.js` |
+| 写-种子属性 | `set_torrent_limits`, `set_torrent_category`, `manage_tags`, `set_torrent_flags`, `set_torrent_location`, `rename_torrent`, `add_trackers`, `set_file_priority` | `write-torrent.js` |
 | 写-添加 | `add_torrent` | `add-torrent.js` |
 
 公共辅助：`helpers.js`（`toText/toError/READ_ONLY/WRITE/writeResult/normalizeHashes`）。

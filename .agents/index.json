@@ -101,7 +101,7 @@
     {
       "path": "src/tools",
       "agentsDoc": "src/tools/AGENTS.md",
-      "responsibility": "27 个 MCP/CLI 工具定义、注册表与公共辅助",
+      "responsibility": "28 个 MCP/CLI 工具定义、注册表与公共辅助",
       "language": "JavaScript",
       "entryPoints": [
         "src/tools/index.js"

@@ -1,6 +1,6 @@
 # qbitmcp-nodejs
 
-qBittorrent Web API v2 的 **CLI + MCP 服务器**（Node.js 实现）。同一套 27 个工具，
+qBittorrent Web API v2 的 **CLI + MCP 服务器**（Node.js 实现）。同一套 28 个工具，
 两种入口共享底层客户端：
 
 | 入口 | 命令 | 用途 |
@@ -29,7 +29,7 @@ npm install && npm link
 
 ```bash
 cp .env.example .env   # 填写 URL / 用户名 / 密码
-npm test               # 43 个测试（含 CLI 与 stdio 端到端）
+npm test               # 44 个测试（含 CLI 与 stdio 端到端）
 ```
 
 ## CLI 用法
@@ -72,12 +72,12 @@ JSON 负载支持四种形状，任选其一：
 - 成功：stdout **直接是工具结果的 JSON 对象**（不是 `{"data":...}` 包装）；
 - 失败：stdout 是 `{"ok":false,"error":"..."}`，退出码 `1`；
 - 诊断/提示一律走 stderr；`--compact` 输出单行 JSON（默认缩进 2 空格）；
-- `qbitmcp tools` 输出 27 个工具的 JSON Schema 列表，`--help` 输出 JSON 用法说明。
+- `qbitmcp tools` 输出 28 个工具的 JSON Schema 列表，`--help` 输出 JSON 用法说明。
 
 全局选项：`--url`、`--username`、`--password`、`--timeout`、`--insecure`、
 `--compact`，可放在子命令前后任意位置。
 
-## 工具（27 个）
+## 工具（28 个）
 
 ### 只读（12 个，与 Laravel 版对齐）
 
@@ -96,7 +96,7 @@ JSON 负载支持四种形状，任选其一：
 | `get_torrent_piece_hashes` | 片段 SHA1 哈希列表，支持分页 |
 | `get_torrent_peers_data` | Peer 列表、客户端、flags 位掩码解析、传输统计 |
 
-### 写操作（15 个）
+### 写操作（16 个）
 
 | 工具 | 用途 |
 | --- | --- |
@@ -113,6 +113,7 @@ JSON 负载支持四种形状，任选其一：
 | `set_torrent_location` | 修改保存路径，可 `move=true` 同时移动文件 |
 | `rename_torrent` | 改种子显示名（不改磁盘文件名） |
 | `add_trackers` | 追加 tracker（一行一个或数组） |
+| `set_file_priority` | 设置种子内文件优先级（0=不下载,1=正常,6=高,7=最高） |
 
 写接口成功时 qBittorrent 多数返回 `200 + 空体`，本实现统一包装成
 `{"success":true,"action":"...",...}`；失败与只读工具一样返回中文可读错误。
@@ -214,7 +215,7 @@ src/
     torrent.js        torrent 字段映射与列表查询构造
     enums.js          tracker 状态、文件优先级、片段状态语义
   tools/
-    index.js          27 个工具的注册表（CLI 与 MCP 共用）
+    index.js          28 个工具的注册表（CLI 与 MCP 共用）
     helpers.js        输出与错误包装
     *.js              每个工具一个文件或按域分组
 test/
@@ -225,6 +226,6 @@ test/
 docs/
   AGENTS.md           docs 索引与写作约定
   architecture.md     分层结构、会话登录与重登、错误边界
-  tools-reference.md  27 个工具的参数与输出字段表
+  tools-reference.md  28 个工具的参数与输出字段表
   api-notes.md        Web API 实测坑位与两套限速口径
 ```

@@ -4,7 +4,7 @@
 
 ## 模块职责
 
-CLI 与 MCP 双入口的全部实现代码：配置加载、MCP 服务器装配、qBittorrent Web API 客户端、27 个工具定义与注册。
+CLI 与 MCP 双入口的全部实现代码：配置加载、MCP 服务器装配、qBittorrent Web API 客户端、28 个工具定义与注册。
 
 ## 入口与启动
 
@@ -18,7 +18,7 @@ CLI 与 MCP 双入口的全部实现代码：配置加载、MCP 服务器装配�
 
 ## 对外接口
 
-- **MCP 工具**：27 个（12 只读 + 15 写），见 [`tools/AGENTS.md`](tools/AGENTS.md) 与根 `README.md`。
+- **MCP 工具**：28 个（12 只读 + 16 写），见 [`tools/AGENTS.md`](tools/AGENTS.md) 与根 `README.md`。
 - **CLI**：`qbitmcp tools`、`qbitmcp <tool> [--key value]`、`qbitmcp call <tool> --json ...`、管道 JSON。
 - **配置**：`config.js` 从环境变量或 `.env` 加载 `QBITTORRENT_*`。
 

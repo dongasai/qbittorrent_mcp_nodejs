@@ -4,7 +4,7 @@
 
 ## 模块职责
 
-提供 mock qBittorrent Web API 和端到端/集成测试，验证 27 个工具、CLI 行为、MCP stdio 传输、认证重登与错误处理。
+提供 mock qBittorrent Web API 和端到端/集成测试，验证 28 个工具、CLI 行为、MCP stdio 传输、认证重登与错误处理。
 
 ## 入口与启动
 
@@ -33,7 +33,7 @@ npm test   # node --test "test/**/*.test.js"
 | --- | --- |
 | `mock-qbit-server.js` | 假 qBittorrent Web API（含写端点 writeLog） |
 | `tools.test.js` | 12 个只读工具、tools/list、错误处理、SID 重登、4.x cookie 兼容 |
-| `write-and-cli.test.js` | 15 类写操作断言 + CLI 子进程（JSON/stdin/--file/转型/退出码） |
+| `write-and-cli.test.js` | 16 类写操作断言 + CLI 子进程（JSON/stdin/--file/转型/退出码） |
 | `stdio-e2e.test.js` | MCP stdio 子进程握手、tools/list、tools/call、instructions |
 
 ## 常见问题 (FAQ)

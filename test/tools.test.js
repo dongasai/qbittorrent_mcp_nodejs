@@ -38,7 +38,7 @@ async function call(name, args = {}) {
   return JSON.parse(res.content[0].text);
 }
 
-test('tools/list 暴露 27 个工具（12 只读 + 15 写操作）', async () => {
+test('tools/list 暴露 28 个工具（12 只读 + 16 写操作）', async () => {
   const list = await client.listTools();
   const names = list.tools.map((t) => t.name).sort();
   assert.deepEqual(names, [
@@ -63,6 +63,7 @@ test('tools/list 暴露 27 个工具（12 只读 + 15 写操作）', async () =>
     'recheck_torrents',
     'rename_torrent',
     'resume_torrents',
+    'set_file_priority',
     'set_global_limits',
     'set_torrent_category',
     'set_torrent_flags',
@@ -71,7 +72,7 @@ test('tools/list 暴露 27 个工具（12 只读 + 15 写操作）', async () =>
     'toggle_speed_limits',
   ]);
   assert.equal(list.tools.filter((t) => t.annotations?.readOnlyHint).length, 12);
-  assert.equal(list.tools.filter((t) => !t.annotations?.readOnlyHint).length, 15);
+  assert.equal(list.tools.filter((t) => !t.annotations?.readOnlyHint).length, 16);
 });
 
 test('get_server_info 返回版本、构建信息和默认保存路径', async () => {

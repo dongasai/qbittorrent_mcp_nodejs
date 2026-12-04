@@ -49,9 +49,9 @@ async function call(name, args = {}) {
   return JSON.parse(res.content[0].text);
 }
 
-test('stdio 子进程可完成握手并列出全部 27 个工具', async () => {
+test('stdio 子进程可完成握手并列出全部 28 个工具', async () => {
   const list = await client.listTools();
-  assert.equal(list.tools.length, 27);
+  assert.equal(list.tools.length, 28);
   const byName = new Map(list.tools.map((t) => [t.name, t]));
   const prop = byName.get('get_torrent_properties');
   assert.equal(prop.inputSchema.required.includes('hash'), true, 'hash 应为必填参数');

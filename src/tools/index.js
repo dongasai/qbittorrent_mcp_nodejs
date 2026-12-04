@@ -7,11 +7,11 @@
  *   get_torrent_trackers, get_torrent_web_seeds, get_torrent_contents,
  *   get_torrent_piece_states, get_torrent_piece_hashes
  *
- * 写工具（15 个）：
+ * 写工具（16 个）：
  *   pause_torrents, resume_torrents, delete_torrents, recheck_torrents,
  *   reannounce_torrents, add_torrent, set_global_limits, toggle_speed_limits,
  *   set_torrent_limits, set_torrent_category, manage_tags, set_torrent_flags,
- *   set_torrent_location, rename_torrent, add_trackers
+ *   set_torrent_location, rename_torrent, add_trackers, set_file_priority
  */
 
 import * as serverInfo from './get_server_info.js';
@@ -60,6 +60,7 @@ const modules = [
   writeTorrent.setTorrentLocation,
   writeTorrent.renameTorrent,
   writeTorrent.addTrackers,
+  writeTorrent.setFilePriority,
 ];
 
 /** @returns {Array<{def: object, handler: Function}>} */

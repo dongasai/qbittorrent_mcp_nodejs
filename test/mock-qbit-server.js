@@ -306,7 +306,7 @@ export async function startMockQbit({
       '/torrents/setCategory', '/torrents/addTags', '/torrents/removeTags',
       '/torrents/setForceStart', '/torrents/setSuperSeeding', '/torrents/setAutoManagement',
       '/torrents/toggleSequentialDownload', '/torrents/toggleFirstLastPiecePrio',
-      '/torrents/setLocation', '/torrents/rename',
+      '/torrents/setLocation', '/torrents/rename', '/torrents/filePrio',
       '/transfer/setDownloadLimit', '/transfer/setUploadLimit', '/transfer/toggleSpeedLimitsMode',
     ]);
     if (writePaths.has(path) && req.method === 'POST') {
